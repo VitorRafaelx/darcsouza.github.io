@@ -1,2014 +1,1116 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#100d13">
-
-    <title>Darc Souza | Personal das Tchutchucas</title>
-
-    <meta
-        name="description"
-        content="Faça parte do Team Tchutchuca. Treinamento online, presencial e em dupla com Darc Souza."
-    >
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <style>
-        /* =========================================
-           IDENTIDADE VISUAL
-        ========================================= */
-
-        :root {
-            --purple: #7100a8;
-            --purple2: #a43be0;
-            --black: #100d13;
-            --panel: #19141e;
-            --white: #f8f5fa;
-            --muted: #bdb4c4;
-            --line: rgba(255, 255, 255, .12);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            background: var(--black);
-            color: var(--white);
-            font-family: 'DM Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        .container {
-            width: min(1160px, calc(100% - 44px));
-            margin: auto;
-        }
-
-        .eyebrow {
-            color: #d49af2;
-            text-transform: uppercase;
-            letter-spacing: .2em;
-            font-size: .72rem;
-            font-weight: 800;
-        }
-
-        .display {
-            font-family: 'Barlow Condensed', sans-serif;
-            text-transform: uppercase;
-            line-height: .92;
-            letter-spacing: -.025em;
-        }
-
-        .section {
-            padding: 104px 0;
-        }
-
-        .section-head {
-            max-width: 720px;
-            margin-bottom: 42px;
-        }
-
-        .section-head h2 {
-            font-size: clamp(2.8rem, 6vw, 5.4rem);
-            margin: 12px 0;
-        }
-
-        .section-head p {
-            color: var(--muted);
-            line-height: 1.75;
-            max-width: 610px;
-        }
-
-        /* =========================================
-           BOTÕES
-        ========================================= */
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 15px 23px;
-            border-radius: 5px;
-            background: linear-gradient(110deg, var(--purple), #9226c9);
-            color: white;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: .06em;
-            font-size: .78rem;
-            box-shadow: 0 10px 35px #7100a844;
-            transition: .25s;
-            border: 1px solid #b65be4;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 40px #9b2bd966;
-        }
-
-        .btn.secondary {
-            background: transparent;
-            box-shadow: none;
-            border: 1px solid var(--line);
-        }
-
-        /* =========================================
-           MENU DE NAVEGAÇÃO
-        ========================================= */
-
-        .nav {
-            position: fixed;
-            z-index: 20;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(16, 13, 19, .82);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .nav-inner {
-            height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            font-family: 'Barlow Condensed';
-            font-size: 1.5rem;
-            font-weight: 900;
-            line-height: .85;
-            text-transform: uppercase;
-            letter-spacing: .02em;
-        }
-
-        .brand span {
-            display: block;
-            color: #c17be5;
-            font-size: .7rem;
-            letter-spacing: .18em;
-            margin-top: 7px;
-        }
-
-        .links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            font-size: .78rem;
-            color: #e6dfea;
-        }
-
-        .links a:hover {
-            color: #d49af2;
-        }
-
-        .menu {
-            display: none;
-            background: none;
-            border: 0;
-            color: white;
-            font-size: 1.6rem;
-        }
-
-        /* =========================================
-           SEÇÃO PRINCIPAL - HERO
-        ========================================= */
-
-        .hero {
-            min-height: 790px;
-            padding: 150px 0 80px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-
-            background:
-                radial-gradient(
-                    ellipse at 75% 42%,
-                    #4e1268 0%,
-                    transparent 38%
-                ),
-                linear-gradient(
-                    115deg,
-                    #100d13 35%,
-                    #1d1024 100%
-                );
-        }
-
-        .hero:before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: 520px;
-            height: 520px;
-            border: 1px solid #a43be044;
-            border-radius: 50%;
-            right: -110px;
-            top: 100px;
-
-            box-shadow:
-                0 0 0 35px #a43be00a,
-                0 0 0 75px #a43be008;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.05fr .95fr;
-            align-items: center;
-            gap: 45px;
-        }
-
-        .hero h1 {
-            font-size: clamp(4.2rem, 9vw, 8.2rem);
-            margin: 18px 0 22px;
-        }
-
-        .hero h1 em {
-            font-style: normal;
-            color: #c47be9;
-            text-shadow: 0 0 35px #9d37c755;
-        }
-
-        .hero-copy {
-            font-size: 1.05rem;
-            color: #d3cbd8;
-            line-height: 1.8;
-            max-width: 520px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 13px;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .hero-note {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #c5bacb;
-            font-size: .75rem;
-            margin-top: 28px;
-        }
-
-        .pulse {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #c47be9;
-            box-shadow: 0 0 0 7px #c47be91d;
-        }
-
-        /* =========================================
-           IMAGEM PRINCIPAL
-        ========================================= */
-
-        .hero-visual {
-            position: relative;
-            min-height: 540px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            isolation: isolate;
-        }
-
-        /* Brilho de fundo: integra o PNG ao cenário sem criar uma caixa */
-        .hero-visual::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: min(88%, 440px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: radial-gradient(circle, #8e24b855 0%, #7100a822 48%, transparent 72%);
-            filter: blur(12px);
-        }
-
-        .hero-cutout {
-            display: block;
-            width: min(100%, 510px);
-            height: 560px;
-            object-fit: contain;
-            object-position: center bottom;
-            filter: drop-shadow(0 22px 28px #0008);
-            transform: translateY(8px);
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Foto completa da apresentação */
-        .intro-art {
-            min-height: 440px;
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            border: 1px solid #a43be055;
-            border-radius: 8px 48px 8px 8px;
-            background:
-                radial-gradient(ellipse at 70% 25%, #70218a66, transparent 55%),
-                linear-gradient(145deg, #281331, #17111d 72%);
-            box-shadow: 0 24px 60px #0005, 12px 12px 0 #7100a822;
-        }
-
-        .intro-art::after {
-            content: "TEAM TCHUTCHUCA";
-            font-family: 'Barlow Condensed';
-            font-size: clamp(3rem, 7vw, 6rem);
-            font-weight: 900;
-            color: #ffffff12;
-            white-space: nowrap;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%) rotate(-18deg);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .intro-photo {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-            display: block;
-            filter: saturate(.92) contrast(1.03);
-            z-index: 0;
-        }
-
-        .intro-art::before {
-            content: "";
-            position: absolute;
-            inset: 35% 0 0;
-            z-index: 1;
-            background: linear-gradient(0deg, #100d13b8, transparent);
-            pointer-events: none;
-        }
-
-        .stamp {
-            position: absolute;
-            right: -10px;
-            bottom: 38px;
-            background: var(--white);
-            color: var(--black);
-            padding: 17px 20px;
-            transform: rotate(-4deg);
-            font-family: 'Barlow Condensed';
-            font-weight: 900;
-            text-transform: uppercase;
-            font-size: 1.55rem;
-            line-height: .9;
-        }
-
-        .stamp span {
-            display: block;
-            color: var(--purple);
-            font-size: .8rem;
-            letter-spacing: .15em;
-            margin-top: 6px;
-        }
-
-        /* =========================================
-           FAIXA ANIMADA
-        ========================================= */
-
-        .ticker {
-            background: var(--purple);
-            padding: 17px 0;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .ticker-track {
-            display: inline-block;
-            animation: marquee 28s linear infinite;
-            font-family: 'Barlow Condensed';
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-        }
-
-        .ticker b {
-            margin: 0 28px;
-            color: #e9c7fa;
-        }
-
-        @keyframes marquee {
-            to {
-                transform: translateX(-50%);
-            }
-        }
-
-        /* =========================================
-           QUEM SOU
-        ========================================= */
-
-        .intro-grid {
-            display: grid;
-            grid-template-columns: .85fr 1.15fr;
-            gap: 65px;
-            align-items: center;
-        }
-
-        .intro-art {
-            min-height: 390px;
-            background: linear-gradient(145deg, #45145b, #17111d);
-            border: 1px solid #a43be055;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .intro-art:after {
-            content: "TEAM TCHUTCHUCA";
-            font-family: 'Barlow Condensed';
-            font-size: clamp(3rem, 7vw, 6rem);
-            font-weight: 900;
-            color: #ffffff0c;
-            white-space: nowrap;
-            position: absolute;
-            transform: rotate(-18deg);
-        }
-
-        .intro-art strong {
-            font: 900 5rem 'Barlow Condensed';
-            color: #d49af2;
-            z-index: 1;
-            text-align: center;
-            line-height: .8;
-        }
-
-        .intro-art strong small {
-            display: block;
-            font: 700 .8rem 'DM Sans';
-            letter-spacing: .25em;
-            color: white;
-            margin-top: 15px;
-        }
-
-        .intro-copy h2 {
-            font-size: clamp(3rem, 6vw, 5.2rem);
-            margin: 12px 0 22px;
-        }
-
-        .intro-copy p {
-            color: var(--muted);
-            line-height: 1.85;
-        }
-
-        .values {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 28px;
-        }
-
-        .value {
-            border-top: 2px solid var(--purple2);
-            padding: 15px 10px 0 0;
-        }
-
-        .value b {
-            display: block;
-            font-family: 'Barlow Condensed';
-            font-size: 1.4rem;
-            text-transform: uppercase;
-        }
-
-        .value small {
-            color: var(--muted);
-            font-size: .75rem;
-        }
-
-        /* =========================================
-           SEÇÕES ESCURAS
-        ========================================= */
-
-        .dark-section {
-            background: #151119;
-        }
-
-        /* =========================================
-           CARDS DE BENEFÍCIOS
-        ========================================= */
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .feature {
-            background: linear-gradient(145deg, #21172a, #17131b);
-            border: 1px solid var(--line);
-            padding: 28px;
-            min-height: 230px;
-            transition: .25s;
-        }
-
-        .feature:hover {
-            transform: translateY(-6px);
-            border-color: #a43be088;
-        }
-
-        .feature .num {
-            font: 800 2.7rem 'Barlow Condensed';
-            color: #c47be9;
-        }
-
-        .feature h3 {
-            font: 700 1.6rem 'Barlow Condensed';
-            text-transform: uppercase;
-            margin: 16px 0 9px;
-        }
-
-        .feature p {
-            color: var(--muted);
-            font-size: .9rem;
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        /* =========================================
-           GALERIA DE TRANSFORMAÇÕES
-        ========================================= */
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .gallery-card {
-            background: #201927;
-            border: 1px solid var(--line);
-            overflow: hidden;
-        }
-
-        .gallery-card {
-            border-radius: 10px;
-            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-6px);
-            border-color: #a43be088;
-            box-shadow: 0 18px 38px #0006;
-        }
-
-        .gallery-image {
-            height: 330px;
-            position: relative;
-            overflow: hidden;
-            padding: 0;
-            background: linear-gradient(145deg, #452052, #19121e);
-        }
-
-        .gallery-image::after {
-            content: "";
-            position: absolute;
-            inset: 45% 0 0;
-            background: linear-gradient(0deg, #100d1370, transparent);
-            pointer-events: none;
-        }
-
-        .gallery-image img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            transition: transform .55s ease, filter .4s ease;
-            filter: saturate(.9);
-        }
-
-        .gallery-card:hover .gallery-image img {
-            transform: scale(1.045);
-            filter: saturate(1.04);
-        }
-
-        .gallery-card p {
-            padding: 15px 18px;
-            color: var(--muted);
-            font-size: .82rem;
-            margin: 0;
-        }
-
-        /* =========================================
-           PLANOS
-        ========================================= */
-
-        .plans-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .plan {
-            padding: 30px;
-            background: #1c1721;
-            border: 1px solid var(--line);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-height: 365px;
-        }
-
-        .plan.featured {
-            border-color: #b75ce0;
-            box-shadow: 0 0 35px #8b21b51e;
-        }
-
-        .plan-tag {
-            font-size: .65rem;
-            letter-spacing: .17em;
-            text-transform: uppercase;
-            color: #d49af2;
-            font-weight: 800;
-        }
-
-        .plan h3 {
-            font: 800 2.4rem 'Barlow Condensed';
-            text-transform: uppercase;
-            margin: 14px 0 8px;
-        }
-
-        .plan p {
-            color: var(--muted);
-            line-height: 1.65;
-            font-size: .88rem;
-        }
-
-        .plan ul {
-            padding-left: 18px;
-            color: #e6dfea;
-            line-height: 2;
-            font-size: .84rem;
-            margin: 12px 0 25px;
-        }
-
-        .plan .btn {
-            margin-top: auto;
-            width: 100%;
-        }
-
-        .plan-intro {
-            color: var(--muted);
-            max-width: 680px;
-            line-height: 1.75;
-        }
-
-        .results-note {
-            color: var(--muted);
-            font-size: .8rem;
-            margin-top: 18px;
-            line-height: 1.6;
-        }
-
-        /* =========================================
-           DEPOIMENTOS
-        ========================================= */
-
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .quote {
-            padding: 26px;
-            background: #1c1721;
-            border: 1px solid var(--line);
-        }
-
-        .quote .stars {
-            color: #d49af2;
-            letter-spacing: .18em;
-        }
-
-        .quote blockquote {
-            margin: 18px 0;
-            color: #eee7f2;
-            line-height: 1.7;
-        }
-
-        .quote small {
-            color: var(--muted);
-        }
-
-        /* =========================================
-           PERGUNTAS FREQUENTES
-        ========================================= */
-
-        .faq {
-            max-width: 850px;
-        }
-
-        .faq details {
-            border-bottom: 1px solid var(--line);
-            padding: 20px 0;
-        }
-
-        .faq summary {
-            cursor: pointer;
-            font-weight: 700;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .faq summary:after {
-            content: "+";
-            color: #d49af2;
-            font-size: 1.3rem;
-        }
-
-        .faq details[open] summary:after {
-            content: "−";
-        }
-
-        .faq details p {
-            color: var(--muted);
-            line-height: 1.7;
-            max-width: 700px;
-        }
-
-        /* =========================================
-           CHAMADA FINAL
-        ========================================= */
-
-        .cta {
-            padding: 90px 0;
-            background:
-                radial-gradient(
-                    ellipse at 50% 120%,
-                    #68118b 0%,
-                    transparent 65%
-                ),
-                #1a1120;
-
-            text-align: center;
-            border-top: 1px solid #a43be044;
-        }
-
-        .cta h2 {
-            font-size: clamp(3.5rem, 8vw, 7rem);
-            margin: 15px auto;
-            max-width: 900px;
-        }
-
-        .cta p {
-            color: #d4c9db;
-            line-height: 1.7;
-            margin: 0 auto 28px;
-            max-width: 560px;
-        }
-
-        /* =========================================
-           RODAPÉ
-        ========================================= */
-
-        .footer {
-            padding: 35px 0;
-            color: #9d93a4;
-            font-size: .75rem;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .footer strong {
-            color: white;
-        }
-
-        /* =========================================
-           BOTÃO FLUTUANTE DO WHATSAPP
-        ========================================= */
-
-        .wa-float {
-            position: fixed;
-            z-index: 30;
-            right: 22px;
-            bottom: 22px;
-            background: #fff;
-            color: #171019;
-            border-radius: 50px;
-            padding: 14px 19px;
-            font-weight: 800;
-            font-size: .78rem;
-            box-shadow: 0 8px 30px #0008;
-        }
-
-        .wa-float span {
-            color: var(--purple);
-            margin-right: 7px;
-        }
-
-        /* =========================================
-           ANIMAÇÕES DE ENTRADA
-        ========================================= */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition:
-                opacity .7s ease,
-                transform .7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* =========================================
-           RESPONSIVIDADE - TABLETS
-        ========================================= */
-
-        @media (max-width: 850px) {
-
-            .links {
-                display: none;
-                position: absolute;
-                top: 76px;
-                left: 0;
-                width: 100%;
-                padding: 22px;
-                background: #151119;
-                flex-direction: column;
-                align-items: flex-start;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .links.open {
-                display: flex;
-            }
-
-            .menu {
-                display: block;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 130px 0 65px;
-            }
-
-            .hero-grid,
-            .intro-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-visual {
-                min-height: 390px;
-            }
-
-            .hero-cutout {
-                height: 430px;
-            }
-
-            .hero-visual {
-                min-height: 430px;
-            }
-
-            .intro-art {
-                min-height: 390px;
-            }
-
-            .hero h1 {
-                font-size: clamp(4rem, 16vw, 6.5rem);
-            }
-
-            .section {
-                padding: 75px 0;
-            }
-
-            .features,
-            .plans-grid,
-            .testimonial-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .intro-grid {
-                gap: 35px;
-            }
-        }
-
-        /* =========================================
-           RESPONSIVIDADE - CELULARES
-        ========================================= */
-
-        @media (max-width: 560px) {
-
-            .container {
-                width: min(100% - 32px, 1160px);
-            }
-
-            .features,
-            .plans-grid,
-            .testimonial-grid,
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-image {
-                height: 280px;
-            }
-
-            .hero-actions .btn {
-                width: 100%;
-            }
-
-            .values {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .stamp {
-                right: 0;
-                bottom: 20px;
-            }
-
-            .hero-visual {
-                min-height: 350px;
-            }
-
-            .hero-cutout {
-                height: 380px;
-            }
-
-            .hero-visual {
-                min-height: 380px;
-            }
-
-            .intro-art {
-                min-height: 350px;
-            }
-        }
-        
-        /* =========================================
-   CORREÇÃO DO BANNER PRINCIPAL
-========================================= */
-
-/* Reserva espaço para o texto e para a imagem */
-.hero-grid {
-    grid-template-columns: 1.08fr .92fr;
-    gap: 28px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d13">
+<title>Darc Souza | Personal das Tchutchucas</title>
+<meta name="description" content="Faça parte do Team Tchutchuca. Treinamento online, presencial e em dupla com Darc Souza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #7100a8;
+    --purple2: #a43be0;
+    --black: #100d13;
+    --panel: #19141e;
+    --white: #f8f5fa;
+    --muted: #bdb4c4;
+    --line: rgba(255,255,255,.12);
 }
 
-/* Mantém todo o conteúdo textual na frente da imagem */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.container { width: min(1160px, calc(100% - 44px)); margin: auto; }
+.eyebrow {
+    color: #d49af2;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .72rem;
+    font-weight: 800;
+}
+.display {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    line-height: .92;
+    letter-spacing: -.025em;
+}
+.section { padding: 104px 0; }
+.section-head { max-width: 720px; margin-bottom: 42px; }
+.section-head h2 {
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    margin: 12px 0;
+}
+.section-head p {
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 610px;
+}
+
+/* BOTÕES */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 23px;
+    border-radius: 5px;
+    background: linear-gradient(110deg, var(--purple), #9226c9);
+    color: white;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .78rem;
+    box-shadow: 0 10px 35px #7100a844;
+    transition: .25s;
+    border: 1px solid #b65be4;
+}
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px #9b2bd966;
+}
+.btn.secondary {
+    background: transparent;
+    box-shadow: none;
+    border: 1px solid var(--line);
+}
+
+/* MENU */
+.nav {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(16,13,19,.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand {
+    font-family: 'Barlow Condensed';
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: .85;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+.brand span {
+    display: block;
+    color: #c17be5;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    margin-top: 7px;
+}
+.links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: .78rem;
+    color: #e6dfea;
+}
+.links a:hover { color: #d49af2; }
+.menu {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 1.6rem;
+}
+
+/* BANNER PRINCIPAL */
+.hero {
+    min-height: 790px;
+    padding: 150px 0 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 42%, #4e1268 0%, transparent 38%),
+        linear-gradient(115deg, #100d13 35%, #1d1024 100%);
+}
+.hero:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 520px;
+    height: 520px;
+    border: 1px solid #a43be044;
+    border-radius: 50%;
+    right: -110px;
+    top: 100px;
+    box-shadow: 0 0 0 35px #a43be00a, 0 0 0 75px #a43be008;
+}
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 38px;
+}
 .hero-grid > .reveal:first-child {
     position: relative;
     z-index: 5;
     min-width: 0;
 }
+.hero h1 {
+    font-size: clamp(4.2rem, 9vw, 8.2rem);
+    margin: 18px 0 22px;
+}
+.hero h1 em {
+    font-style: normal;
+    color: #c47be9;
+    text-shadow: 0 0 35px #9d37c755;
+}
+.hero-copy {
+    font-size: 1.05rem;
+    color: #d3cbd8;
+    line-height: 1.8;
+    max-width: 520px;
+}
+.hero-actions {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c5bacb;
+    font-size: .75rem;
+    margin-top: 28px;
+}
+.pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c47be9;
+    box-shadow: 0 0 0 7px #c47be91d;
+}
 
-/* A imagem permanece atrás do texto e dentro da coluna direita */
+/* FOTO COMPLETA DO BANNER */
 .hero-visual {
     position: relative;
-    z-index: 1;
-    min-width: 0;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
     overflow: visible;
-}
-
-/* Aumenta a foto sem deslocá-la para cima do texto */
-.hero-cutout {
-    width: 118%;
-    max-width: none;
-    height: 630px;
-    object-fit: contain;
-    object-position: center bottom;
-    transform: translateX(-5%) scale(1.04);
-    transform-origin: center bottom;
-    position: relative;
     z-index: 1;
 }
-
-/* Garante que o selo fique visível */
-.hero-visual .stamp {
-    z-index: 3;
+.hero-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 570px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid #a43be077;
+    background:
+        radial-gradient(ellipse at 50% 38%, #4e1a60 0%, #211329 54%, #120d17 100%);
+    box-shadow: 0 22px 55px #0007;
+}
+.hero-photo-circle {
+    position: absolute;
+    z-index: 0;
+    width: 78%;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #b75ce044;
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px #a43be009, 0 0 0 52px #a43be006;
+    pointer-events: none;
+}
+.hero-photo {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: saturate(.96) contrast(1.02);
+}
+.hero-photo-frame::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 58% 0 0;
+    background: linear-gradient(0deg, #100d1355, transparent);
+    pointer-events: none;
+}
+.stamp {
+    position: absolute;
+    right: -10px;
+    bottom: 38px;
+    z-index: 4;
+    background: var(--white);
+    color: var(--black);
+    padding: 17px 20px;
+    transform: rotate(-4deg);
+    font-family: 'Barlow Condensed';
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.55rem;
+    line-height: .9;
+}
+.stamp span {
+    display: block;
+    color: var(--purple);
+    font-size: .8rem;
+    letter-spacing: .15em;
+    margin-top: 6px;
 }
 
-/* Ajustes para tablets */
+/* FAIXA ANIMADA */
+.ticker {
+    background: var(--purple);
+    padding: 17px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.ticker-track {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+    font-family: 'Barlow Condensed';
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.ticker b { margin: 0 28px; color: #e9c7fa; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* QUEM SOU */
+.intro-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 65px;
+    align-items: center;
+}
+.intro-art {
+    min-height: 440px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid #a43be055;
+    border-radius: 8px 48px 8px 8px;
+    background:
+        radial-gradient(ellipse at 70% 25%, #70218a66, transparent 55%),
+        linear-gradient(145deg, #281331, #17111d 72%);
+    box-shadow: 0 24px 60px #0005, 12px 12px 0 #7100a822;
+}
+.intro-art::after {
+    content: "TEAM TCHUTCHUCA";
+    font-family: 'Barlow Condensed';
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    color: #ffffff12;
+    white-space: nowrap;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    z-index: 1;
+    pointer-events: none;
+}
+.intro-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    filter: saturate(.92) contrast(1.03);
+    z-index: 0;
+}
+.intro-art::before {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    z-index: 1;
+    background: linear-gradient(0deg, #100d13b8, transparent);
+    pointer-events: none;
+}
+.intro-copy h2 {
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    margin: 12px 0 22px;
+}
+.intro-copy p { color: var(--muted); line-height: 1.85; }
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+}
+.value { border-top: 2px solid var(--purple2); padding: 15px 10px 0 0; }
+.value b {
+    display: block;
+    font-family: 'Barlow Condensed';
+    font-size: 1.4rem;
+    text-transform: uppercase;
+}
+.value small { color: var(--muted); font-size: .75rem; }
+
+/* SEÇÕES E CARDS */
+.dark-section { background: #151119; }
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+.feature {
+    background: linear-gradient(145deg, #21172a, #17131b);
+    border: 1px solid var(--line);
+    padding: 28px;
+    min-height: 230px;
+    transition: .25s;
+}
+.feature:hover { transform: translateY(-6px); border-color: #a43be088; }
+.feature .num {
+    font: 800 2.7rem 'Barlow Condensed';
+    color: #c47be9;
+}
+.feature h3 {
+    font: 700 1.6rem 'Barlow Condensed';
+    text-transform: uppercase;
+    margin: 16px 0 9px;
+}
+.feature p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* GALERIA */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.gallery-card {
+    background: #201927;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.gallery-card:hover {
+    transform: translateY(-6px);
+    border-color: #a43be088;
+    box-shadow: 0 18px 38px #0006;
+}
+.gallery-image {
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: linear-gradient(145deg, #452052, #19121e);
+}
+.gallery-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(0deg, #100d1370, transparent);
+    pointer-events: none;
+}
+.gallery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .55s ease, filter .4s ease;
+    filter: saturate(.9);
+}
+.gallery-card:hover .gallery-image img {
+    transform: scale(1.045);
+    filter: saturate(1.04);
+}
+.gallery-card p {
+    padding: 15px 18px;
+    color: var(--muted);
+    font-size: .82rem;
+    margin: 0;
+}
+
+/* PLANOS */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.plan {
+    padding: 30px;
+    background: #1c1721;
+    border: 1px solid var(--line);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 365px;
+}
+.plan.featured {
+    border-color: #b75ce0;
+    box-shadow: 0 0 35px #8b21b51e;
+}
+.plan-tag {
+    font-size: .65rem;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: #d49af2;
+    font-weight: 800;
+}
+.plan h3 {
+    font: 800 2.4rem 'Barlow Condensed';
+    text-transform: uppercase;
+    margin: 14px 0 8px;
+}
+.plan p {
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: .88rem;
+}
+.plan ul {
+    padding-left: 18px;
+    color: #e6dfea;
+    line-height: 2;
+    font-size: .84rem;
+    margin: 12px 0 25px;
+}
+.plan .btn { margin-top: auto; width: 100%; }
+.plan-intro {
+    color: var(--muted);
+    max-width: 680px;
+    line-height: 1.75;
+}
+.results-note {
+    color: var(--muted);
+    font-size: .8rem;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+/* DEPOIMENTOS */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.quote {
+    padding: 26px;
+    background: #1c1721;
+    border: 1px solid var(--line);
+}
+.quote .stars { color: #d49af2; letter-spacing: .18em; }
+.quote blockquote {
+    margin: 18px 0;
+    color: #eee7f2;
+    line-height: 1.7;
+}
+.quote small { color: var(--muted); }
+
+/* PERGUNTAS FREQUENTES */
+.faq { max-width: 850px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+.faq summary:after { content: "+"; color: #d49af2; font-size: 1.3rem; }
+.faq details[open] summary:after { content: "−"; }
+.faq details p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+/* CHAMADA FINAL */
+.cta {
+    padding: 90px 0;
+    background:
+        radial-gradient(ellipse at 50% 120%, #68118b 0%, transparent 65%),
+        #1a1120;
+    text-align: center;
+    border-top: 1px solid #a43be044;
+}
+.cta h2 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    margin: 15px auto;
+    max-width: 900px;
+}
+.cta p {
+    color: #d4c9db;
+    line-height: 1.7;
+    margin: 0 auto 28px;
+    max-width: 560px;
+}
+
+/* RODAPÉ E WHATSAPP */
+.footer { padding: 35px 0; color: #9d93a4; font-size: .75rem; }
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+.footer strong { color: white; }
+.wa-float {
+    position: fixed;
+    z-index: 30;
+    right: 22px;
+    bottom: 22px;
+    background: #fff;
+    color: #171019;
+    border-radius: 50px;
+    padding: 14px 19px;
+    font-weight: 800;
+    font-size: .78rem;
+    box-shadow: 0 8px 30px #0008;
+}
+.wa-float span { color: var(--purple); margin-right: 7px; }
+
+/* ANIMAÇÕES */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* TABLETS */
 @media (max-width: 850px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .hero-grid > .reveal:first-child {
-        z-index: 5;
-    }
-
-    .hero-visual {
-        z-index: 1;
-        min-height: 460px;
-    }
-
-    .hero-cutout {
+    .links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
         width: 100%;
-        max-width: 510px;
-        height: 460px;
-        transform: scale(1.04);
+        padding: 22px;
+        background: #151119;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
     }
+    .links.open { display: flex; }
+    .menu { display: block; }
+    .hero { min-height: auto; padding: 130px 0 65px; }
+    .hero-grid, .intro-grid { grid-template-columns: 1fr; }
+    .hero-grid { gap: 25px; }
+    .hero-visual { min-height: 500px; }
+    .hero-photo-frame {
+        width: min(100%, 560px);
+        height: 500px;
+        margin: 0 auto;
+    }
+    .intro-art { min-height: 390px; }
+    .hero h1 { font-size: clamp(4rem, 16vw, 6.5rem); }
+    .section { padding: 75px 0; }
+    .features, .plans-grid, .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .intro-grid { gap: 35px; }
 }
 
-/* Ajustes para celulares */
+/* CELULARES */
 @media (max-width: 560px) {
-    .hero-visual {
-        min-height: 390px;
+    .container { width: min(100% - 32px, 1160px); }
+    .features, .plans-grid, .testimonial-grid, .gallery {
+        grid-template-columns: 1fr;
     }
-
-    .hero-cutout {
-        width: 100%;
-        height: 390px;
-        transform: scale(1.03);
+    .gallery-image { height: 280px; }
+    .hero-actions .btn { width: 100%; }
+    .values { grid-template-columns: 1fr; }
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
     }
+    .stamp {
+        right: -5px;
+        bottom: 18px;
+        font-size: 1.25rem;
+        padding: 14px 16px;
+    }
+    .hero-visual { min-height: 410px; }
+    .hero-photo-frame { height: 410px; }
+    .intro-art { min-height: 350px; }
 }
-        
-    </style>
+</style>
 </head>
 
 <body>
 
-    <!-- =========================================
-         MENU
-    ========================================= -->
+<header class="nav">
+    <div class="container nav-inner">
+        <a class="brand" href="#inicio">
+            Darc Souza
+            <span>Personal das Tchutchucas</span>
+        </a>
+        <button class="menu" aria-label="Abrir menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+        <nav class="links">
+            <a href="#sobre">Quem sou</a>
+            <a href="#time">Team Tchutchuca</a>
+            <a href="#resultados">Transformações</a>
+            <a href="#planos">Planos</a>
+            <a href="#duvidas">Dúvidas</a>
+            <a class="btn" href="#contato">Quero fazer parte</a>
+        </nav>
+    </div>
+</header>
 
-    <header class="nav">
+<main>
 
-        <div class="container nav-inner">
-
-            <a class="brand" href="#inicio">
-                Darc Souza
-                <span>Personal das Tchutchucas</span>
-            </a>
-
-            <button
-                class="menu"
-                aria-label="Abrir menu"
-                onclick="document.querySelector('.links').classList.toggle('open')"
-            >
-                ☰
-            </button>
-
-            <nav class="links">
-
-                <a href="#sobre">Quem sou</a>
-
-                <a href="#time">Team Tchutchuca</a>
-
-                <a href="#resultados">Transformações</a>
-
-                <a href="#planos">Planos</a>
-
-                <a href="#duvidas">Dúvidas</a>
-
-                <a class="btn" href="#contato">
-                    Quero fazer parte
-                </a>
-
-            </nav>
-
+<section class="hero" id="inicio">
+    <div class="container hero-grid">
+        <div class="reveal">
+            <div class="eyebrow">Treino • evolução • comunidade</div>
+            <h1 class="display">Vem ser<br><em>tchutchuca.</em></h1>
+            <p class="hero-copy">
+                Não é só sobre treinar. É sobre fazer parte de um time
+                que acredita na sua evolução, celebra suas conquistas
+                e te incentiva a ir além.
+            </p>
+            <div class="hero-actions">
+                <a class="btn" href="#planos">Encontrar meu plano <span>↗</span></a>
+                <a class="btn secondary" href="#sobre">Conhecer a Darc</a>
+            </div>
+            <div class="hero-note">
+                <i class="pulse"></i>
+                Um time feito de mulheres para mulheres.
+            </div>
         </div>
 
-    </header>
-
-
-    <main>
-
-        <!-- =========================================
-             INÍCIO
-        ========================================= -->
-
-        <section class="hero" id="inicio">
-
-            <div class="container hero-grid">
-
-                <div class="reveal">
-
-                    <div class="eyebrow">
-                        Treino • evolução • comunidade
-                    </div>
-
-                    <h1 class="display">
-                        Vem ser
-                        <br>
-                        <em>tchutchuca.</em>
-                    </h1>
-
-                    <p class="hero-copy">
-                        Não é só sobre treinar. É sobre fazer parte de um time
-                        que acredita na sua evolução, celebra suas conquistas
-                        e te incentiva a ir além.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a class="btn" href="#planos">
-                            Encontrar meu plano <span>↗</span>
-                        </a>
-
-                        <a class="btn secondary" href="#sobre">
-                            Conhecer a Darc
-                        </a>
-
-                    </div>
-
-                    <div class="hero-note">
-
-                        <i class="pulse"></i>
-
-                        Um time feito de mulheres para mulheres.
-
-                    </div>
-
-                </div>
-
-
-                <div class="hero-visual reveal">
-
-                    <!--
-                        IMAGEM DO BANNER:
-                        coloque o PNG recortado em /imagens/darc-banner.png
-                        (fundo transparente).
-                    -->
-                    <img
-                        class="hero-cutout"
-                        src="imagens/darc-banner.png"
-                        alt="Darc Souza, personal das Tchutchucas"
-                    >
-
-                    <div class="stamp">
-                        Team
-                        <br>
-                        Tchutchuca
-
-                        <span>
-                            Vem com a gente!
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             FAIXA ANIMADA
-        ========================================= -->
-
-        <div class="ticker">
-
-            <div class="ticker-track">
-
-                TEAM TCHUTCHUCA
-                <b>✦</b>
-
-                SUA EVOLUÇÃO É A NOSSA PRIORIDADE
-                <b>✦</b>
-
-                BORA FICAR TCHUTCHUCA
-                <b>✦</b>
-
-                TEAM TCHUTCHUCA
-                <b>✦</b>
-
-                SUA EVOLUÇÃO É A NOSSA PRIORIDADE
-                <b>✦</b>
-
-                BORA FICAR TCHUTCHUCA
-                <b>✦</b>
-
-            </div>
-
-        </div>
-
-
-        <!-- =========================================
-             QUEM SOU
-        ========================================= -->
-
-        <section class="section" id="sobre">
-
-            <div class="container intro-grid">
-
-                <div class="intro-art reveal">
-
-                    <!--
-                        FOTO DA SEÇÃO "QUEM SOU":
-                        coloque a foto completa em /imagens/darc-sobre.jpg
-                    -->
-                    <img
-                        class="intro-photo"
-                        src="imagens/darc-sobre.jpg"
-                        alt="Darc Souza em seu ambiente de treino"
-                        loading="lazy"
-                    >
-
-                </div>
-
-
-                <div class="intro-copy reveal">
-
-                    <div class="eyebrow">
-                        Prazer, sou a Darc!
-                    </div>
-
-                    <h2 class="display">
-                        Aqui sua evolução é prioridade.
-                    </h2>
-
-                    <p>
-                        O Team Tchutchuca é um time feito de mulheres para
-                        mulheres. Um espaço para construir constância,
-                        desenvolver sua força e acompanhar cada conquista
-                        com orientação e incentivo.
-                    </p>
-
-                    <p>
-                        Meu objetivo é te ajudar a encontrar um caminho de
-                        treino que faça sentido para sua rotina — com
-                        acompanhamento e uma comunidade que torce por você.
-                    </p>
-
-
-                    <div class="values">
-
-                        <div class="value">
-                            <b>Personalizado</b>
-                            <small>Treino pensado para você</small>
-                        </div>
-
-                        <div class="value">
-                            <b>Acompanhamento</b>
-                            <small>Orientação e feedback</small>
-                        </div>
-
-                        <div class="value">
-                            <b>Em equipe</b>
-                            <small>Uma tchutchuca apoia a outra</small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             TEAM TCHUTCHUCA
-        ========================================= -->
-
-        <section class="section dark-section" id="time">
-
-            <div class="container">
-
-                <div class="section-head reveal">
-
-                    <div class="eyebrow">
-                        Muito mais que um treino
-                    </div>
-
-                    <h2 class="display">
-                        O que significa ser
-                        <em style="color:#c47be9">
-                            Team Tchutchuca?
-                        </em>
-                    </h2>
-
-                    <p>
-                        É ter um plano, acompanhamento e incentivo para
-                        seguir evoluindo. Cada mulher tem seu ritmo, seus
-                        objetivos e sua própria história — e todas têm
-                        lugar no time.
-                    </p>
-
-                </div>
-
-
-                <div class="features">
-
-                    <article class="feature reveal">
-
-                        <div class="num">01</div>
-
-                        <h3>Treino com direção</h3>
-
-                        <p>
-                            Orientação personalizada para você treinar
-                            com mais clareza e propósito.
-                        </p>
-
-                    </article>
-
-
-                    <article class="feature reveal">
-
-                        <div class="num">02</div>
-
-                        <h3>Acompanhamento de verdade</h3>
-
-                        <p>
-                            Suporte, avaliações e feedback para acompanhar
-                            sua jornada.
-                        </p>
-
-                    </article>
-
-
-                    <article class="feature reveal">
-
-                        <div class="num">03</div>
-
-                        <h3>Energia de time</h3>
-
-                        <p>
-                            Um ambiente de incentivo, acolhimento e
-                            comemoração das conquistas.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             TRANSFORMAÇÕES
-        ========================================= -->
-
-        <section class="section" id="resultados">
-
-            <div class="container">
-
-                <div class="section-head reveal">
-
-                    <div class="eyebrow">
-                        Cada conquista merece ser celebrada
-                    </div>
-
-                    <h2 class="display">
-                        Evolução que dá orgulho.
-                    </h2>
-
-                    <p>
-                        Resultados reais são construídos com consistência.
-                        Aqui, cada história importa — e cada conquista
-                        merece seu espaço.
-                    </p>
-
-                </div>
-
-
-                <div class="gallery">
-
-                    <div class="gallery-card reveal">
-
-                        <!-- Fotos completas: /imagens/aluna-01.jpg, aluna-02.jpg e aluna-03.jpg -->
-                        <div class="gallery-image">
-                            <img src="imagens/aluna-01.jpg" alt="Registro de evolução de uma aluna" loading="lazy">
-                        </div>
-
-                        <p>
-                            História real de uma aluna · Antes e depois
-                        </p>
-
-                    </div>
-
-
-                    <div class="gallery-card reveal">
-
-                        <div class="gallery-image">
-                            <img src="imagens/aluna-02.jpg" alt="Aluna do Team Tchutchuca durante o treino" loading="lazy">
-                        </div>
-
-                        <p>
-                            Rotina, dedicação e acompanhamento
-                        </p>
-
-                    </div>
-
-
-                    <div class="gallery-card reveal">
-
-                        <div class="gallery-image">
-                            <img src="imagens/aluna-03.jpg" alt="Aluna do Team Tchutchuca celebrando sua evolução" loading="lazy">
-                        </div>
-
-                        <p>
-                            Mais uma conquista do Team Tchutchuca
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <p class="results-note">
-                    * As imagens desta versão são espaços reservados para
-                    fotografias reais. Publicaremos comparativos somente
-                    com autorização das alunas, respeitando suas histórias
-                    e individualidades. Resultados variam de pessoa para pessoa.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             ACOMPANHAMENTO
-        ========================================= -->
-
-        <section class="section dark-section" id="acompanhamento">
-
-            <div class="container">
-
-                <div class="section-head reveal">
-
-                    <div class="eyebrow">
-                        Seu plano, seu ritmo
-                    </div>
-
-                    <h2 class="display">
-                        Acompanhamento para sua rotina.
-                    </h2>
-
-                    <p>
-                        Escolha o formato que combina com seus objetivos
-                        e com a forma como você prefere treinar.
-                    </p>
-
-                </div>
-
-
-                <div class="features">
-
-                    <article class="feature reveal">
-
-                        <div class="num">01</div>
-
-                        <h3>Treino personalizado</h3>
-
-                        <p>
-                            Planejamento de treino individualizado,
-                            de acordo com a modalidade contratada.
-                        </p>
-
-                    </article>
-
-
-                    <article class="feature reveal">
-
-                        <div class="num">02</div>
-
-                        <h3>App e avaliações</h3>
-
-                        <p>
-                            Acesso ao aplicativo e avaliações para
-                            acompanhar seu processo.
-                        </p>
-
-                    </article>
-
-
-                    <article class="feature reveal">
-
-                        <div class="num">03</div>
-
-                        <h3>Suporte e feedback</h3>
-
-                        <p>
-                            Orientação online e feedback para manter
-                            sua jornada acompanhada.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             PLANOS
-        ========================================= -->
-
-        <section class="section" id="planos">
-
-            <div class="container">
-
-                <div class="section-head reveal">
-
-                    <div class="eyebrow">
-                        Escolha como quer treinar
-                    </div>
-
-                    <h2 class="display">
-                        Tem um lugar pra você no time.
-                    </h2>
-
-                    <p class="plan-intro">
-                        Conheça os formatos de acompanhamento do Team
-                        Tchutchuca. Os detalhes e a disponibilidade são
-                        apresentados em uma conversa com a Darc.
-                    </p>
-
-                </div>
-
-
-                <div class="plans-grid">
-
-                    <!-- PLANO ONLINE -->
-
-                    <article class="plan reveal">
-
-                        <div class="plan-tag">
-                            Flexibilidade para sua rotina
-                        </div>
-
-                        <h3>Online</h3>
-
-                        <p>
-                            Para a tchutchuca que quer treinar com
-                            orientação e acompanhamento de onde estiver.
-                        </p>
-
-                        <ul>
-                            <li>Treino personalizado</li>
-                            <li>Suporte online</li>
-                            <li>Acesso ao aplicativo</li>
-                            <li>Avaliações e feedback</li>
-                            <li>Opções 100% Online, VIP e Premium</li>
-                        </ul>
-
-                        <a
-                            class="btn"
-                            href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20conhecer%20os%20planos%20online."
-                        >
-                            Conhecer planos online ↗
-                        </a>
-
-                    </article>
-
-
-                    <!-- PLANO PRESENCIAL -->
-
-                    <article class="plan featured reveal">
-
-                        <div class="plan-tag">
-                            Acompanhamento presencial
-                        </div>
-
-                        <h3>Presencial</h3>
-
-                        <p>
-                            Para quem prefere orientação de perto e uma
-                            rotina de treino acompanhada presencialmente.
-                        </p>
-
-                        <ul>
-                            <li>Treino personalizado</li>
-                            <li>Suporte online</li>
-                            <li>Acesso ao aplicativo</li>
-                            <li>Avaliações e feedback</li>
-                            <li>Opções 2x, 3x ou 5x por semana</li>
-                        </ul>
-
-                        <a
-                            class="btn"
-                            href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20conhecer%20os%20planos%20presenciais."
-                        >
-                            Conhecer planos presenciais ↗
-                        </a>
-
-                    </article>
-
-
-                    <!-- PLANO EM DUPLA -->
-
-                    <article class="plan reveal">
-
-                        <div class="plan-tag">
-                            Treino com companhia
-                        </div>
-
-                        <h3>Presencial em dupla</h3>
-
-                        <p>
-                            Para dividir a motivação e viver a experiência
-                            de treinar com uma parceira.
-                        </p>
-
-                        <ul>
-                            <li>Treino personalizado</li>
-                            <li>Suporte online</li>
-                            <li>Acesso ao aplicativo</li>
-                            <li>Avaliações e feedback</li>
-                            <li>Opções 2x, 3x ou 5x por semana</li>
-                        </ul>
-
-                        <a
-                            class="btn"
-                            href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20conhecer%20os%20planos%20presenciais%20em%20dupla."
-                        >
-                            Conhecer planos em dupla ↗
-                        </a>
-
-                    </article>
-
-                </div>
-
-
-                <p class="results-note">
-                    Os valores não são exibidos nesta página. Consulte
-                    a Darc para conhecer condições, disponibilidade,
-                    bônus e detalhes de cada modalidade.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             DEPOIMENTOS
-        ========================================= -->
-
-        <section class="section dark-section">
-
-            <div class="container">
-
-                <div class="section-head reveal">
-
-                    <div class="eyebrow">
-                        Quem faz parte, sabe
-                    </div>
-
-                    <h2 class="display">
-                        Uma tchutchuca incentiva a outra.
-                    </h2>
-
-                    <p>
-                        As histórias e palavras das alunas ajudam a mostrar
-                        o que é fazer parte do time.
-                    </p>
-
-                </div>
-
-
-                <div class="testimonial-grid">
-
-                    <article class="quote reveal">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <blockquote>
-                            “[Depoimento real da aluna sobre o acompanhamento
-                            e sua experiência.]”
-                        </blockquote>
-
-                        <small>
-                            Aluna Team Tchutchuca
-                        </small>
-
-                    </article>
-
-
-                    <article class="quote reveal">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <blockquote>
-                            “[Depoimento real sobre a evolução, a rotina
-                            de treinos ou o suporte.]”
-                        </blockquote>
-
-                        <small>
-                            Aluna Team Tchutchuca
-                        </small>
-
-                    </article>
-
-
-                    <article class="quote reveal">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <blockquote>
-                            “[Depoimento real sobre como é fazer parte
-                            do time.]”
-                        </blockquote>
-
-                        <small>
-                            Aluna Team Tchutchuca
-                        </small>
-
-                    </article>
-
-                </div>
-
-
-                <p class="results-note">
-                    Depoimentos demonstrativos: substituir por relatos
-                    verdadeiros e autorizados antes da publicação oficial.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             DÚVIDAS FREQUENTES
-        ========================================= -->
-
-        <section class="section" id="duvidas">
-
-            <div class="container">
-
-                <div class="section-head reveal">
-
-                    <div class="eyebrow">
-                        Ficou com alguma dúvida?
-                    </div>
-
-                    <h2 class="display">
-                        Pergunta, tchutchuca!
-                    </h2>
-
-                    <p>
-                        Algumas respostas para ajudar você a dar o
-                        primeiro passo.
-                    </p>
-
-                </div>
-
-
-                <div class="faq reveal">
-
-                    <details>
-
-                        <summary>
-                            Quais são as modalidades disponíveis?
-                        </summary>
-
-                        <p>
-                            O Team Tchutchuca oferece acompanhamento online,
-                            presencial individual e presencial em dupla.
-                        </p>
-
-                    </details>
-
-
-                    <details>
-
-                        <summary>
-                            Como escolho o plano ideal?
-                        </summary>
-
-                        <p>
-                            Chame a Darc pelo WhatsApp. Ela poderá explicar
-                            as opções e ajudar você a entender qual formato
-                            combina com sua rotina e seus objetivos.
-                        </p>
-
-                    </details>
-
-
-                    <details>
-
-                        <summary>
-                            Os planos têm acompanhamento?
-                        </summary>
-
-                        <p>
-                            Os formatos descritos na proposta incluem
-                            treino personalizado, suporte online, acesso
-                            ao aplicativo, avaliações e feedback, conforme
-                            a modalidade contratada.
-                        </p>
-
-                    </details>
-
-
-                    <details>
-
-                        <summary>
-                            Os valores estão disponíveis no site?
-                        </summary>
-
-                        <p>
-                            Não. Para conhecer valores, condições e
-                            disponibilidade, entre em contato diretamente
-                            com a Darc.
-                        </p>
-
-                    </details>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================================
-             CHAMADA FINAL
-        ========================================= -->
-
-        <section class="cta" id="contato">
-
-            <div class="container reveal">
-
-                <div class="eyebrow">
-                    Seu lugar pode ser aqui
-                </div>
-
-                <h2 class="display">
-                    Bora ficar
-                    <em style="color:#c47be9">
-                        tchutchuca?
-                    </em>
-                </h2>
-
-                <p>
-                    Seu próximo passo pode começar com uma conversa.
-                    Vem conhecer os planos e descobrir como fazer parte
-                    do Team Tchutchuca.
-                </p>
-
-                <a
-                    class="btn"
-                    href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20fazer%20parte%20do%20Team%20Tchutchuca."
+        <div class="hero-visual reveal">
+            <div class="hero-photo-frame">
+                <div class="hero-photo-circle" aria-hidden="true"></div>
+                <img
+                    class="hero-photo"
+                    src="imagens/darc-banner.jpg"
+                    alt="Darc Souza, personal das Tchutchucas"
                 >
-                    Quero fazer parte do time ↗
-                </a>
-
             </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =========================================
-         RODAPÉ
-    ========================================= -->
-
-    <footer class="footer">
-
-        <div class="container footer-inner">
-
-            <div>
-
-                <strong>
-                    DARC SOUZA · PERSONAL DAS TCHUTCHUCAS
-                </strong>
-
-                <br>
-
-                Team Tchutchuca — sua evolução é nossa prioridade.
-
+            <div class="stamp">
+                Team<br>Tchutchuca
+                <span>Vem com a gente!</span>
             </div>
+        </div>
+    </div>
+</section>
 
-            <div>
-                Protótipo de apresentação · Conteúdo sujeito à aprovação da cliente
+<div class="ticker">
+    <div class="ticker-track">
+        TEAM TCHUTCHUCA <b>✦</b>
+        SUA EVOLUÇÃO É A NOSSA PRIORIDADE <b>✦</b>
+        BORA FICAR TCHUTCHUCA <b>✦</b>
+        TEAM TCHUTCHUCA <b>✦</b>
+        SUA EVOLUÇÃO É A NOSSA PRIORIDADE <b>✦</b>
+        BORA FICAR TCHUTCHUCA <b>✦</b>
+    </div>
+</div>
+
+<section class="section" id="sobre">
+    <div class="container intro-grid">
+        <div class="intro-art reveal">
+            <img
+                class="intro-photo"
+                src="imagens/darc-sobre.jpg"
+                alt="Darc Souza em seu ambiente de treino"
+                loading="lazy"
+            >
+        </div>
+        <div class="intro-copy reveal">
+            <div class="eyebrow">Prazer, sou a Darc!</div>
+            <h2 class="display">Aqui sua evolução é prioridade.</h2>
+            <p>
+                O Team Tchutchuca é um time feito de mulheres para
+                mulheres. Um espaço para construir constância,
+                desenvolver sua força e acompanhar cada conquista
+                com orientação e incentivo.
+            </p>
+            <p>
+                Meu objetivo é te ajudar a encontrar um caminho de
+                treino que faça sentido para sua rotina — com
+                acompanhamento e uma comunidade que torce por você.
+            </p>
+            <div class="values">
+                <div class="value">
+                    <b>Personalizado</b>
+                    <small>Treino pensado para você</small>
+                </div>
+                <div class="value">
+                    <b>Acompanhamento</b>
+                    <small>Orientação e feedback</small>
+                </div>
+                <div class="value">
+                    <b>Em equipe</b>
+                    <small>Uma tchutchuca apoia a outra</small>
+                </div>
             </div>
+        </div>
+    </div>
+</section>
 
+<section class="section dark-section" id="time">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Muito mais que um treino</div>
+            <h2 class="display">
+                O que significa ser
+                <em style="color:#c47be9">Team Tchutchuca?</em>
+            </h2>
+            <p>
+                É ter um plano, acompanhamento e incentivo para
+                seguir evoluindo. Cada mulher tem seu ritmo, seus
+                objetivos e sua própria história — e todas têm
+                lugar no time.
+            </p>
+        </div>
+        <div class="features">
+            <article class="feature reveal">
+                <div class="num">01</div>
+                <h3>Treino com direção</h3>
+                <p>Orientação personalizada para você treinar com mais clareza e propósito.</p>
+            </article>
+            <article class="feature reveal">
+                <div class="num">02</div>
+                <h3>Acompanhamento de verdade</h3>
+                <p>Suporte, avaliações e feedback para acompanhar sua jornada.</p>
+            </article>
+            <article class="feature reveal">
+                <div class="num">03</div>
+                <h3>Energia de time</h3>
+                <p>Um ambiente de incentivo, acolhimento e comemoração das conquistas.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="resultados">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Cada conquista merece ser celebrada</div>
+            <h2 class="display">Evolução que dá orgulho.</h2>
+            <p>
+                Resultados reais são construídos com consistência.
+                Aqui, cada história importa — e cada conquista
+                merece seu espaço.
+            </p>
+        </div>
+        <div class="gallery">
+            <div class="gallery-card reveal">
+                <div class="gallery-image">
+                    <img src="imagens/aluna-01.jpg" alt="Registro de evolução de uma aluna" loading="lazy">
+                </div>
+                <p>História real de uma aluna · Antes e depois</p>
+            </div>
+            <div class="gallery-card reveal">
+                <div class="gallery-image">
+                    <img src="imagens/aluna-02.jpg" alt="Aluna do Team Tchutchuca durante o treino" loading="lazy">
+                </div>
+                <p>Rotina, dedicação e acompanhamento</p>
+            </div>
+            <div class="gallery-card reveal">
+                <div class="gallery-image">
+                    <img src="imagens/aluna-03.jpg" alt="Aluna do Team Tchutchuca celebrando sua evolução" loading="lazy">
+                </div>
+                <p>Mais uma conquista do Team Tchutchuca</p>
+            </div>
+        </div>
+        <p class="results-note">
+            * As imagens desta versão são espaços reservados para
+            fotografias reais. Publicaremos comparativos somente
+            com autorização das alunas, respeitando suas histórias
+            e individualidades. Resultados variam de pessoa para pessoa.
+        </p>
+    </div>
+</section>
+
+<section class="section dark-section" id="acompanhamento">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Seu plano, seu ritmo</div>
+            <h2 class="display">Acompanhamento para sua rotina.</h2>
+            <p>
+                Escolha o formato que combina com seus objetivos
+                e com a forma como você prefere treinar.
+            </p>
+        </div>
+        <div class="features">
+            <article class="feature reveal">
+                <div class="num">01</div>
+                <h3>Treino personalizado</h3>
+                <p>Planejamento de treino individualizado, de acordo com a modalidade contratada.</p>
+            </article>
+            <article class="feature reveal">
+                <div class="num">02</div>
+                <h3>App e avaliações</h3>
+                <p>Acesso ao aplicativo e avaliações para acompanhar seu processo.</p>
+            </article>
+            <article class="feature reveal">
+                <div class="num">03</div>
+                <h3>Suporte e feedback</h3>
+                <p>Orientação online e feedback para manter sua jornada acompanhada.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="planos">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Escolha como quer treinar</div>
+            <h2 class="display">Tem um lugar pra você no time.</h2>
+            <p class="plan-intro">
+                Conheça os formatos de acompanhamento do Team
+                Tchutchuca. Os detalhes e a disponibilidade são
+                apresentados em uma conversa com a Darc.
+            </p>
         </div>
 
-    </footer>
+        <div class="plans-grid">
+            <article class="plan reveal">
+                <div class="plan-tag">Flexibilidade para sua rotina</div>
+                <h3>Online</h3>
+                <p>
+                    Para a tchutchuca que quer treinar com
+                    orientação e acompanhamento de onde estiver.
+                </p>
+                <ul>
+                    <li>Treino personalizado</li>
+                    <li>Suporte online</li>
+                    <li>Acesso ao aplicativo</li>
+                    <li>Avaliações e feedback</li>
+                    <li>Opções 100% Online, VIP e Premium</li>
+                </ul>
+                <a class="btn" href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20conhecer%20os%20planos%20online.">
+                    Conhecer planos online ↗
+                </a>
+            </article>
 
+            <article class="plan featured reveal">
+                <div class="plan-tag">Acompanhamento presencial</div>
+                <h3>Presencial</h3>
+                <p>
+                    Para quem prefere orientação de perto e uma
+                    rotina de treino acompanhada presencialmente.
+                </p>
+                <ul>
+                    <li>Treino personalizado</li>
+                    <li>Suporte online</li>
+                    <li>Acesso ao aplicativo</li>
+                    <li>Avaliações e feedback</li>
+                    <li>Opções 2x, 3x ou 5x por semana</li>
+                </ul>
+                <a class="btn" href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20conhecer%20os%20planos%20presenciais.">
+                    Conhecer planos presenciais ↗
+                </a>
+            </article>
 
-    <!-- =========================================
-         BOTÃO FLUTUANTE WHATSAPP
-    ========================================= -->
+            <article class="plan reveal">
+                <div class="plan-tag">Treino com companhia</div>
+                <h3>Presencial em dupla</h3>
+                <p>
+                    Para dividir a motivação e viver a experiência
+                    de treinar com uma parceira.
+                </p>
+                <ul>
+                    <li>Treino personalizado</li>
+                    <li>Suporte online</li>
+                    <li>Acesso ao aplicativo</li>
+                    <li>Avaliações e feedback</li>
+                    <li>Opções 2x, 3x ou 5x por semana</li>
+                </ul>
+                <a class="btn" href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20conhecer%20os%20planos%20presenciais%20em%20dupla.">
+                    Conhecer planos em dupla ↗
+                </a>
+            </article>
+        </div>
 
-    <a
-        class="wa-float"
-        href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20saber%20mais%20sobre%20os%20treinos."
-        target="_blank"
-        rel="noopener"
-    >
+        <p class="results-note">
+            Os valores não são exibidos nesta página. Consulte
+            a Darc para conhecer condições, disponibilidade,
+            bônus e detalhes de cada modalidade.
+        </p>
+    </div>
+</section>
 
-        <span>✆</span>
+<section class="section dark-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Quem faz parte, sabe</div>
+            <h2 class="display">Uma tchutchuca incentiva a outra.</h2>
+            <p>
+                As histórias e palavras das alunas ajudam a mostrar
+                o que é fazer parte do time.
+            </p>
+        </div>
+        <div class="testimonial-grid">
+            <article class="quote reveal">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                    “[Depoimento real da aluna sobre o acompanhamento
+                    e sua experiência.]”
+                </blockquote>
+                <small>Aluna Team Tchutchuca</small>
+            </article>
+            <article class="quote reveal">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                    “[Depoimento real sobre a evolução, a rotina
+                    de treinos ou o suporte.]”
+                </blockquote>
+                <small>Aluna Team Tchutchuca</small>
+            </article>
+            <article class="quote reveal">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                    “[Depoimento real sobre como é fazer parte
+                    do time.]”
+                </blockquote>
+                <small>Aluna Team Tchutchuca</small>
+            </article>
+        </div>
+        <p class="results-note">
+            Depoimentos demonstrativos: substituir por relatos
+            verdadeiros e autorizados antes da publicação oficial.
+        </p>
+    </div>
+</section>
 
-        Falar com a Darc
+<section class="section" id="duvidas">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow">Ficou com alguma dúvida?</div>
+            <h2 class="display">Pergunta, tchutchuca!</h2>
+            <p>Algumas respostas para ajudar você a dar o primeiro passo.</p>
+        </div>
+        <div class="faq reveal">
+            <details>
+                <summary>Quais são as modalidades disponíveis?</summary>
+                <p>
+                    O Team Tchutchuca oferece acompanhamento online,
+                    presencial individual e presencial em dupla.
+                </p>
+            </details>
+            <details>
+                <summary>Como escolho o plano ideal?</summary>
+                <p>
+                    Chame a Darc pelo WhatsApp. Ela poderá explicar
+                    as opções e ajudar você a entender qual formato
+                    combina com sua rotina e seus objetivos.
+                </p>
+            </details>
+            <details>
+                <summary>Os planos têm acompanhamento?</summary>
+                <p>
+                    Os formatos descritos na proposta incluem
+                    treino personalizado, suporte online, acesso
+                    ao aplicativo, avaliações e feedback, conforme
+                    a modalidade contratada.
+                </p>
+            </details>
+            <details>
+                <summary>Os valores estão disponíveis no site?</summary>
+                <p>
+                    Não. Para conhecer valores, condições e
+                    disponibilidade, entre em contato diretamente
+                    com a Darc.
+                </p>
+            </details>
+        </div>
+    </div>
+</section>
 
-    </a>
+<section class="cta" id="contato">
+    <div class="container reveal">
+        <div class="eyebrow">Seu lugar pode ser aqui</div>
+        <h2 class="display">
+            Bora ficar <em style="color:#c47be9">tchutchuca?</em>
+        </h2>
+        <p>
+            Seu próximo passo pode começar com uma conversa.
+            Vem conhecer os planos e descobrir como fazer parte
+            do Team Tchutchuca.
+        </p>
+        <a class="btn" href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20fazer%20parte%20do%20Team%20Tchutchuca.">
+            Quero fazer parte do time ↗
+        </a>
+    </div>
+</section>
 
+</main>
 
-    <!-- =========================================
-         JAVASCRIPT - ANIMAÇÕES E MENU
-    ========================================= -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div>
+            <strong>DARC SOUZA · PERSONAL DAS TCHUTCHUCAS</strong>
+            <br>
+            Team Tchutchuca — sua evolução é nossa prioridade.
+        </div>
+        <div>
+            Protótipo de apresentação · Conteúdo sujeito à aprovação da cliente
+        </div>
+    </div>
+</footer>
 
-    <script>
+<a class="wa-float"
+   href="https://wa.me/5588988457714?text=Oi%2C%20Darc!%20Quero%20saber%20mais%20sobre%20os%20treinos."
+   target="_blank"
+   rel="noopener">
+    <span>✆</span> Falar com a Darc
+</a>
 
-        // Animação dos elementos ao entrar na tela
-
-        const observer = new IntersectionObserver(
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add('visible');
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12
+<script>
+const observer = new IntersectionObserver(
+    entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
             }
-        );
-
-
-        document.querySelectorAll('.reveal').forEach(element => {
-
-            observer.observe(element);
-
         });
+    },
+    { threshold: 0.12 }
+);
 
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
 
-        // Fechar o menu mobile ao clicar em um link
-
-        document.querySelectorAll('.links a').forEach(link => {
-
-            link.addEventListener('click', () => {
-
-                document.querySelector('.links').classList.remove('open');
-
-            });
-
-        });
-
-    </script>
+document.querySelectorAll('.links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.querySelector('.links').classList.remove('open');
+    });
+});
+</script>
 
 </body>
-
 </html>
