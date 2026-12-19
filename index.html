@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -290,71 +291,85 @@
 
         .hero-visual {
             position: relative;
-            min-height: 510px;
+            min-height: 540px;
             display: flex;
             align-items: center;
             justify-content: center;
+            isolation: isolate;
         }
 
-        .photo-main {
-            width: min(100%, 440px);
-            height: 510px;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 4px;
-            filter: saturate(.78);
-            border: 1px solid #c47be966;
-            box-shadow: 22px 22px 0 #7100a833;
-        }
-
-        .photo-placeholder {
-            width: min(100%, 440px);
-            height: 510px;
-            border: 1px solid #a43be077;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #321342,
-                    #151019 65%
-                );
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 35px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .photo-placeholder:before {
+        /* Brilho de fundo: integra o PNG ao cenário sem criar uma caixa */
+        .hero-visual::before {
             content: "";
             position: absolute;
-            width: 320px;
-            height: 320px;
-            border: 1px solid #c47be944;
+            z-index: -1;
+            width: min(88%, 440px);
+            aspect-ratio: 1;
             border-radius: 50%;
-
-            box-shadow:
-                0 0 0 28px #c47be90c,
-                0 0 0 58px #c47be908;
+            background: radial-gradient(circle, #8e24b855 0%, #7100a822 48%, transparent 72%);
+            filter: blur(12px);
         }
 
-        .photo-placeholder strong {
-            font-family: 'Barlow Condensed';
-            font-size: 3.5rem;
-            text-transform: uppercase;
-            line-height: .9;
-            position: relative;
-        }
-
-        .photo-placeholder small {
+        .hero-cutout {
             display: block;
-            color: #d49af2;
-            font: 700 .7rem 'DM Sans';
-            letter-spacing: .18em;
-            margin-top: 15px;
+            width: min(100%, 510px);
+            height: 560px;
+            object-fit: contain;
+            object-position: center bottom;
+            filter: drop-shadow(0 22px 28px #0008);
+            transform: translateY(8px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Foto completa da apresentação */
+        .intro-art {
+            min-height: 440px;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid #a43be055;
+            border-radius: 8px 48px 8px 8px;
+            background:
+                radial-gradient(ellipse at 70% 25%, #70218a66, transparent 55%),
+                linear-gradient(145deg, #281331, #17111d 72%);
+            box-shadow: 0 24px 60px #0005, 12px 12px 0 #7100a822;
+        }
+
+        .intro-art::after {
+            content: "TEAM TCHUTCHUCA";
+            font-family: 'Barlow Condensed';
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 900;
+            color: #ffffff12;
+            white-space: nowrap;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(-18deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .intro-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            display: block;
+            filter: saturate(.92) contrast(1.03);
+            z-index: 0;
+        }
+
+        .intro-art::before {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            z-index: 1;
+            background: linear-gradient(0deg, #100d13b8, transparent);
+            pointer-events: none;
         }
 
         .stamp {
@@ -560,24 +575,46 @@
             overflow: hidden;
         }
 
+        .gallery-card {
+            border-radius: 10px;
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            border-color: #a43be088;
+            box-shadow: 0 18px 38px #0006;
+        }
+
         .gallery-image {
-            height: 310px;
+            height: 330px;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
             background: linear-gradient(145deg, #452052, #19121e);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px;
-            color: #e9d5f4;
-            font: 700 1.2rem 'Barlow Condensed';
-            text-transform: uppercase;
-            letter-spacing: .08em;
+        }
+
+        .gallery-image::after {
+            content: "";
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(0deg, #100d1370, transparent);
+            pointer-events: none;
         }
 
         .gallery-image img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            transition: transform .55s ease, filter .4s ease;
+            filter: saturate(.9);
+        }
+
+        .gallery-card:hover .gallery-image img {
+            transform: scale(1.045);
+            filter: saturate(1.04);
         }
 
         .gallery-card p {
@@ -860,9 +897,16 @@
                 min-height: 390px;
             }
 
-            .photo-placeholder,
-            .photo-main {
-                height: 390px;
+            .hero-cutout {
+                height: 430px;
+            }
+
+            .hero-visual {
+                min-height: 430px;
+            }
+
+            .intro-art {
+                min-height: 390px;
             }
 
             .hero h1 {
@@ -931,11 +975,99 @@
                 min-height: 350px;
             }
 
-            .photo-placeholder,
-            .photo-main {
-                height: 350px;
+            .hero-cutout {
+                height: 380px;
+            }
+
+            .hero-visual {
+                min-height: 380px;
+            }
+
+            .intro-art {
+                min-height: 350px;
             }
         }
+        
+        /* =========================================
+   CORREÇÃO DO BANNER PRINCIPAL
+========================================= */
+
+/* Reserva espaço para o texto e para a imagem */
+.hero-grid {
+    grid-template-columns: 1.08fr .92fr;
+    gap: 28px;
+}
+
+/* Mantém todo o conteúdo textual na frente da imagem */
+.hero-grid > .reveal:first-child {
+    position: relative;
+    z-index: 5;
+    min-width: 0;
+}
+
+/* A imagem permanece atrás do texto e dentro da coluna direita */
+.hero-visual {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    overflow: visible;
+}
+
+/* Aumenta a foto sem deslocá-la para cima do texto */
+.hero-cutout {
+    width: 118%;
+    max-width: none;
+    height: 630px;
+    object-fit: contain;
+    object-position: center bottom;
+    transform: translateX(-5%) scale(1.04);
+    transform-origin: center bottom;
+    position: relative;
+    z-index: 1;
+}
+
+/* Garante que o selo fique visível */
+.hero-visual .stamp {
+    z-index: 3;
+}
+
+/* Ajustes para tablets */
+@media (max-width: 850px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .hero-grid > .reveal:first-child {
+        z-index: 5;
+    }
+
+    .hero-visual {
+        z-index: 1;
+        min-height: 460px;
+    }
+
+    .hero-cutout {
+        width: 100%;
+        max-width: 510px;
+        height: 460px;
+        transform: scale(1.04);
+    }
+}
+
+/* Ajustes para celulares */
+@media (max-width: 560px) {
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .hero-cutout {
+        width: 100%;
+        height: 390px;
+        transform: scale(1.03);
+    }
+}
+        
     </style>
 </head>
 
@@ -1038,19 +1170,16 @@
 
                 <div class="hero-visual reveal">
 
-                    <div class="photo-placeholder">
-
-                        <strong>
-                            DARC
-                            <br>
-                            SOUZA
-
-                            <small>
-                                PERSONAL DAS TCHUTCHUCAS
-                            </small>
-                        </strong>
-
-                    </div>
+                    <!--
+                        IMAGEM DO BANNER:
+                        coloque o PNG recortado em /imagens/darc-banner.png
+                        (fundo transparente).
+                    -->
+                    <img
+                        class="hero-cutout"
+                        src="imagens/darc-banner.png"
+                        alt="Darc Souza, personal das Tchutchucas"
+                    >
 
                     <div class="stamp">
                         Team
@@ -1110,15 +1239,16 @@
 
                 <div class="intro-art reveal">
 
-                    <strong>
-                        DARC
-                        <br>
-                        SOUZA
-
-                        <small>
-                            PERSONAL TRAINER
-                        </small>
-                    </strong>
+                    <!--
+                        FOTO DA SEÇÃO "QUEM SOU":
+                        coloque a foto completa em /imagens/darc-sobre.jpg
+                    -->
+                    <img
+                        class="intro-photo"
+                        src="imagens/darc-sobre.jpg"
+                        alt="Darc Souza em seu ambiente de treino"
+                        loading="lazy"
+                    >
 
                 </div>
 
@@ -1285,8 +1415,9 @@
 
                     <div class="gallery-card reveal">
 
+                        <!-- Fotos completas: /imagens/aluna-01.jpg, aluna-02.jpg e aluna-03.jpg -->
                         <div class="gallery-image">
-                            Adicione aqui uma foto autorizada de evolução
+                            <img src="imagens/aluna-01.jpg" alt="Registro de evolução de uma aluna" loading="lazy">
                         </div>
 
                         <p>
@@ -1299,7 +1430,7 @@
                     <div class="gallery-card reveal">
 
                         <div class="gallery-image">
-                            Adicione aqui uma foto de treino
+                            <img src="imagens/aluna-02.jpg" alt="Aluna do Team Tchutchuca durante o treino" loading="lazy">
                         </div>
 
                         <p>
@@ -1312,7 +1443,7 @@
                     <div class="gallery-card reveal">
 
                         <div class="gallery-image">
-                            Adicione aqui outra transformação
+                            <img src="imagens/aluna-03.jpg" alt="Aluna do Team Tchutchuca celebrando sua evolução" loading="lazy">
                         </div>
 
                         <p>
